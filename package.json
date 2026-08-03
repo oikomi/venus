@@ -1,0 +1,44 @@
+{
+  "name": "venus",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "turbo run build",
+    "check": "ultracite check",
+    "check-types": "turbo run check-types",
+    "db:down": "turbo run db:down -F @venus/db",
+    "db:generate": "turbo run db:generate -F @venus/db",
+    "db:migrate": "turbo run db:migrate -F @venus/db",
+    "db:push": "turbo run db:push -F @venus/db",
+    "db:start": "turbo run db:start -F @venus/db",
+    "db:stop": "turbo run db:stop -F @venus/db",
+    "db:studio": "turbo run db:studio -F @venus/db",
+    "db:watch": "turbo run db:watch -F @venus/db",
+    "dev": "turbo run dev",
+    "dev:native": "turbo run dev -F native",
+    "dev:tui": "turbo run dev -F tui",
+    "dev:web": "turbo run dev -F web",
+    "fix": "ultracite fix",
+    "prepare": "husky"
+  },
+  "dependencies": {
+    "@venus/env": "*",
+    "dotenv": "^17.4.2",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.5.6",
+    "@types/node": "^22.20.1",
+    "@venus/config": "*",
+    "husky": "latest",
+    "lefthook": "latest",
+    "turbo": "^2.10.7",
+    "typescript": "^6.0.3",
+    "ultracite": "^7.10.0"
+  },
+  "packageManager": "npm@10.9.7"
+}

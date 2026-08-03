@@ -1,0 +1,6 @@
+{
+  "extends": "@venus/config/tsconfig.base.json",
+  "compilerOptions": {
+    "strictNullChecks": true
+  }
+}

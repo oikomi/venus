@@ -1,0 +1,27 @@
+{
+  "name": "@venus/api",
+  "type": "module",
+  "exports": {
+    ".": {
+      "default": "./src/index.ts"
+    },
+    "./*": {
+      "default": "./src/*.ts"
+    }
+  },
+  "scripts": {},
+  "dependencies": {
+    "@trpc/client": "^11.18.0",
+    "@trpc/server": "^11.18.0",
+    "@venus/auth": "*",
+    "@venus/db": "*",
+    "@venus/env": "*",
+    "dotenv": "^17.4.2",
+    "next": "^16.2.12",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@venus/config": "*",
+    "typescript": "^6.0.3"
+  }
+}

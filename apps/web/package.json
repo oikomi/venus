@@ -1,0 +1,44 @@
+{
+  "name": "web",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "next build",
+    "check-types": "tsc --noEmit",
+    "dev": "next dev --port 3001",
+    "start": "next start"
+  },
+  "dependencies": {
+    "@swc/helpers": "^0.5.23",
+    "@tanstack/react-form": "^1.33.2",
+    "@tanstack/react-query": "^5.101.4",
+    "@trpc/client": "^11.18.0",
+    "@trpc/server": "^11.18.0",
+    "@trpc/tanstack-react-query": "^11.18.0",
+    "@venus/api": "*",
+    "@venus/auth": "*",
+    "@venus/env": "*",
+    "@venus/ui": "*",
+    "babel-plugin-react-compiler": "^1.0.0",
+    "better-auth": "1.6.25",
+    "dotenv": "^17.4.2",
+    "evlog": "^2.22.4",
+    "lucide-react": "^1.27.0",
+    "next": "^16.2.12",
+    "next-themes": "^0.4.6",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "sonner": "^2.0.7",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.3",
+    "@tanstack/react-query-devtools": "^5.101.4",
+    "@types/node": "^20.19.43",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "@venus/config": "*",
+    "tailwindcss": "^4.3.3",
+    "typescript": "^6.0.3"
+  }
+}
