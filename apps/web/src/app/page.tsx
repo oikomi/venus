@@ -1,50 +1,21 @@
-"use client";
-import { useQuery } from "@tanstack/react-query";
+import { getTrendPageData } from "@venus/api/github-trends/service";
 
-import { trpc } from "@/utils/trpc";
+import { TrendDashboard } from "@/components/trends/trend-dashboard";
 
-const TITLE_TEXT = `
- ██████╗ ███████╗████████╗████████╗███████╗██████╗
- ██╔══██╗██╔════╝╚══██╔══╝╚══██╔══╝██╔════╝██╔══██╗
- ██████╔╝█████╗     ██║      ██║   █████╗  ██████╔╝
- ██╔══██╗██╔══╝     ██║      ██║   ██╔══╝  ██╔══██╗
- ██████╔╝███████╗   ██║      ██║   ███████╗██║  ██║
- ╚═════╝ ╚══════╝   ╚═╝      ╚═╝   ╚══════╝╚═╝  ╚═╝
+export const dynamic = "force-dynamic";
 
- ████████╗    ███████╗████████╗ █████╗  ██████╗██╗  ██╗
- ╚══██╔══╝    ██╔════╝╚══██╔══╝██╔══██╗██╔════╝██║ ██╔╝
-    ██║       ███████╗   ██║   ███████║██║     █████╔╝
-    ██║       ╚════██║   ██║   ██╔══██║██║     ██╔═██╗
-    ██║       ███████║   ██║   ██║  ██║╚██████╗██║  ██╗
-    ╚═╝       ╚══════╝   ╚═╝   ╚═╝  ╚═╝ ╚═════╝╚═╝  ╚═╝
- `;
+interface HomePageProps {
+	searchParams: Promise<{ date?: string | string[] }>;
+}
 
-export default function Home() {
-	const healthCheck = useQuery(trpc.healthCheck.queryOptions());
-	const isConnected = Boolean(healthCheck.data);
-	let connectionStatus = "Disconnected";
-	if (healthCheck.isLoading) {
-		connectionStatus = "Checking...";
-	} else if (isConnected) {
-		connectionStatus = "Connected";
-	}
+const REPORT_DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 
-	return (
-		<div className="container mx-auto max-w-3xl px-4 py-2">
-			<pre className="overflow-x-auto font-mono text-sm">{TITLE_TEXT}</pre>
-			<div className="grid gap-6">
-				<section className="rounded-lg border p-4">
-					<h2 className="mb-2 font-medium">API Status</h2>
-					<div className="flex items-center gap-2">
-						<div
-							className={`h-2 w-2 rounded-full ${isConnected ? "bg-green-500" : "bg-red-500"}`}
-						/>
-						<span className="text-muted-foreground text-sm">
-							{connectionStatus}
-						</span>
-					</div>
-				</section>
-			</div>
-		</div>
-	);
+export default async function HomePage({ searchParams }: HomePageProps) {
+	const params = await searchParams;
+	const dateParam = Array.isArray(params.date) ? params.date[0] : params.date;
+	const requestedDate =
+		dateParam && REPORT_DATE_PATTERN.test(dateParam) ? dateParam : undefined;
+	const pageData = await getTrendPageData(requestedDate);
+
+	return <TrendDashboard data={pageData} />;
 }

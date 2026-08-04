@@ -1,6 +1,41 @@
-# venus
+# GitRise
 
-This project was created with [Better-T-Stack](https://github.com/AmanVarshney01/create-better-t-stack), a modern TypeScript stack that combines Next.js, Self, TRPC, and more.
+GitRise is a daily GitHub growth intelligence dashboard. It collects a broad candidate pool, stores repository snapshots, ranks the 20 fastest-growing projects, and publishes a detailed report with momentum, activity, community, and risk signals.
+
+## Daily Trend Pipeline
+
+- Runs every day at 09:00 Asia/Shanghai (`0 1 * * *` in UTC)
+- Searches repositories created in the last 14/90 days plus established repositories active in the last 7 days
+- Stores every candidate snapshot so subsequent reports use observed star deltas
+- Sends the ranked Top 20 to the configured Responses-compatible model in sequential batches for evidence-bounded Chinese analysis
+- Adds practical business insight for individuals and small teams: likely buyers, monetization paths, a low-cost validation step, and the main entry barrier
+- Falls back to deterministic analysis when the model is unavailable and labels the analysis source in the dashboard and Markdown export
+- Uses a clearly marked age-normalized estimate only when a repository has no prior snapshot
+- Keeps the latest 31 daily reports available in the dashboard and exports any report as Markdown
+
+The scheduled endpoint is `GET /api/cron/github-trends`. In production it requires `Authorization: Bearer <CRON_SECRET>`. In development, when `CRON_SECRET` is unset, it can be triggered locally:
+
+```bash
+curl http://localhost:6039/api/cron/github-trends
+```
+
+## Environment
+
+Copy the variable names from `apps/web/.env.example` into `apps/web/.env` and provide:
+
+- `DATABASE_URL`: PostgreSQL connection used by Drizzle
+- `GITHUB_TOKEN`: recommended GitHub token for higher Search API limits
+- `MODEL_RESPONSES_URL`, `MODEL_API_KEY`, `MODEL_NAME`: Responses-compatible analysis endpoint and model
+- `CRON_SECRET`: required for the production cron endpoint
+- Existing Better Auth variables used by the retained account routes
+
+Apply migrations before the first collection:
+
+```bash
+npm run db:migrate
+```
+
+This repository started from [Better-T-Stack](https://github.com/AmanVarshney01/create-better-t-stack) and keeps its Next.js, React Native, tRPC, Drizzle, Better Auth, and Turborepo foundation.
 
 ## Features
 
@@ -34,10 +69,10 @@ This project uses PostgreSQL with Drizzle ORM.
 1. Make sure you have a PostgreSQL database set up.
 2. Update your `apps/web/.env` file with your PostgreSQL connection details.
 
-3. Apply the schema to your database:
+3. Apply the schema migrations to your database:
 
 ```bash
-npm run db:push
+npm run db:migrate
 ```
 
 Then, run the development server:
@@ -46,7 +81,7 @@ Then, run the development server:
 npm run dev
 ```
 
-Open [http://localhost:3001](http://localhost:3001) in your browser to see the fullstack application.
+Open [http://localhost:6039](http://localhost:6039) in your browser to see the fullstack application.
 Use the Expo Go app to run the mobile application.
 
 ## UI Customization

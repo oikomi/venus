@@ -1,23 +1,11 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 
 import "../index.css";
-import Header from "@/components/header";
 import Providers from "@/components/providers";
 
-const geistSans = Geist({
-	subsets: ["latin"],
-	variable: "--font-geist-sans",
-});
-
-const geistMono = Geist_Mono({
-	subsets: ["latin"],
-	variable: "--font-geist-mono",
-});
-
 export const metadata: Metadata = {
-	description: "venus",
-	title: "venus",
+	description: "每日追踪 GitHub 增长最快项目的开源趋势情报工作台。",
+	title: "GitRise · GitHub 增长日报",
 };
 
 export default function RootLayout({
@@ -26,16 +14,9 @@ export default function RootLayout({
 	children: React.ReactNode;
 }>) {
 	return (
-		<html lang="en" suppressHydrationWarning>
-			<body
-				className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-			>
-				<Providers>
-					<div className="grid h-svh grid-rows-[auto_1fr]">
-						<Header />
-						{children}
-					</div>
-				</Providers>
+		<html lang="zh-CN" suppressHydrationWarning>
+			<body>
+				<Providers>{children}</Providers>
 			</body>
 		</html>
 	);
